@@ -1,0 +1,321 @@
+/* Body aplica estos estilos a toda la pagina */
+body
+    background-color: whitesmoke; /Color de fondo */
+    front-family: Arial, sans-serif; /* Fuente */
+    color: #222222; /*Color del texto*/
+    
+ /* Color cambia el texto del titulo principal gin-top agrega espacio superior */
+h1 {
+  color: navy;
+  margin-top:24px
+ }
+  /*El punto indica que seleccionamos una clase .box aplica estilos al div con la clase box */
+  .box }
+      background-color:aliceblue; /* Color de fondo */
+      border: 2px solid navy; /*Border*/
+      padding: 16px; /* Espacio internado */
+      margin-botton:24px; /* Espaciado inferior */
+    }
+    /* Esta clase resalta las palabras que estan dentro del span*/
+      .destacado {
+       color: darkred; /* Color del texto */
+       font-weigth:bold; /* Negrita */
+       }
+    /* Deja espacio despues de cada seccion */
+    section {
+        margin-botton: 32px; /* Espaciado inferior */
+        }
+
+        /* Display: Block coloca cada imagen en su propia linea max-width limita el tamaño de la imagen: auto  mantiene la proporcion de la imagen */ 
+        img {
+            display:block
+            max-width: 100px
+            height: auto;
+            margin:12px
+            }
+            /* Border-callapse une los bordes  de las celdas.*/
+            table{
+                display: block;
+                max-width: 100%;
+                heigth: auto;
+                margin:12px
+
+             /* border-collapse une los bordes  de  las Celdas. */
+             table{
+                border-collapse: collapse;
+                max-width: 100px
+                heigth: auto;
+                margin: 12px;
+             }
+            /* border-collapse une los bordes de la celdas, */
+            table{
+                border-collapse: collapse;
+                background-color: whitesmoke; /*Color del fondo*/
+             }
+              border-collapse: collapse;
+              background-color: white; /* Color del fondo*/
+               }
+
+               /*La coma utiliza los mismos estilos a th y td */
+               th.td {
+                   blackground-color: aliceblue;
+   }
+/* =============== DISEÑO RESPONSIVO ====================== */
+*/ Media query para pantalla de 600 px o menos */
+
+/* Pantallas pequeñas; como telefonos moviles */
+@media (max-width:600px) {
+    h1  {
+         font-size: 1.5 rem; /* Tamaño de fuente mas pequeño */ 
+  }
+}
+
+<!-- =========== REDES SOCIALES ================= -->
+
+<!-- Chicos, utilizaremos enlaces e iconos de Bootstrap.
+     target="_blank" abre el enlace en una pestaña nueva.
+     href indica la dirección de nuestra red social. -->
+
+<div class="redes-sociales d-flex gap-3">
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/alejorhu?avpt=cjA4Nmc5ZDByam44&utm_source=qr"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="instagram"
+       aria-label="Instagram">
+        <i class="bi bi-instagram"></i>
+    </a>
+
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="tiktok"
+       aria-label="TikTok">
+        <i class="bi bi-tiktok"></i>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/share/1CLBKeWMAa/?mibextid=wwXIfr"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="facebook"
+       aria-label="Facebook">
+        <i class="bi bi-facebook"></i>
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="youtube"
+       aria-label="YouTube">
+        <i class="bi bi-youtube"></i>
+    </a>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/527226779683?s=p"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="whatsapp"
+       aria-label="WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+</div>
+
+// ============ FUNCIÓN ACTUALIZAR CARRITO ============
+
+function actualizarCarrito() {
+
+    const cantidad = listaCarrito.children.length;
+
+    contadorCarrito.textContent = cantidad;
+
+    const total = cantidad * precioProducto;
+
+    totalCarrito.textContent = total.toLocaleString("es-MX", {
+        style: "currency",
+        currency: "MXN"
+    });
+
+    if (cantidad === 0) {
+
+        carritoVacio.style.display = "block";
+
+        tarjeta.classList.remove(
+            "border",
+            "border-success",
+            "border-3"
+        );
+
+    } else {
+
+        carritoVacio.style.display = "none";
+
+        tarjeta.classList.add(
+            "border",
+            "border-success",
+            "border-3"
+        );
+    }
+}
+
+
+// ============ FUNCIÓN AGREGAR PRODUCTO ============
+
+function agregarProducto() {
+
+    const producto = document.createElement("li");
+
+    producto.textContent = "Figura de Harry Potter - $1,500";
+    producto.classList.add(
+        "list-group-item",
+        "list-group-item-success"
+    );
+
+    listaCarrito.appendChild(producto);
+
+    mensaje.textContent = "¡Producto agregado al carrito!";
+
+    mensaje.classList.remove("text-danger");
+    mensaje.classList.add("text-success");
+
+    mensaje.style.display = "block";
+
+    actualizarCarrito();
+}
+
+
+// ============ FUNCIÓN RETIRAR PRODUCTO ============
+
+function retirarProducto() {
+
+    const ultimoProducto = listaCarrito.lastElementChild;
+
+    if (ultimoProducto) {
+
+        listaCarrito.removeChild(ultimoProducto);
+
+        mensaje.textContent = "Producto retirado del carrito.";
+
+        mensaje.classList.remove("text-success");
+        mensaje.classList.add("text-danger");
+
+        mensaje.style.display = "block";
+
+    } else {
+
+        mensaje.textContent = "No hay productos para retirar.";
+
+        mensaje.classList.remove("text-success");
+        mensaje.classList.add("text-danger");
+
+        mensaje.style.display = "block";
+    }
+
+    actualizarCarrito();
+}
+
+
+
+
+// Conectamos los botones con sus funciones.
+seleccionar.addEventListener("click", agregarProducto);
+retirar.addEventListener("click", retirarProducto);
+
+
+// ============ GALERÍA INTERACTIVA ============
+
+// Seleccionamos los elementos de la galería.
+const urlImagen = document.getElementById("urlImagen");
+const agregarImagen = document.getElementById("agregarImagen");
+const galeria = document.getElementById("contenedorGaleria");
+
+agregarImagen.addEventListener("click", function() {
+
+    const url = urlImagen.value.trim();
+
+    // Verificamos que se haya escrito una URL válida.
+    if (url === "" || !urlImagen.checkValidity() ||
+        !/^https?:\/\//i.test(url)) {
+
+        alert("Escribe una dirección web válida para la imagen.");
+        return;
+    }
+
+    // Creamos una columna y una imagen.
+    const columna = document.createElement("div");
+    columna.classList.add("col-md-4");
+
+    const imagen = document.createElement("img");
+
+    imagen.src = url;
+    imagen.alt = "Imagen agregada a la galería";
+    imagen.classList.add("imagen-galeria");
+
+    // Si la imagen no carga, eliminamos su espacio.
+    imagen.onerror = function() {
+        columna.remove();
+        alert("No se pudo cargar la imagen.");
+    };
+
+    columna.appendChild(imagen);
+    galeria.appendChild(columna);
+
+    // Limpiamos el campo.
+    urlImagen.value = "";
+});
+
+
+// ============ LISTA INTERACTIVA DE PENDIENTES ============
+
+// Seleccionamos los elementos de la lista.
+const nuevaTarea = document.getElementById("nuevaTarea");
+const agregarTarea = document.getElementById("agregarTarea");
+const eliminarTarea = document.getElementById("eliminarTarea");
+const listaTareas = document.getElementById("listaTareas");
+
+
+// Agregar una tarea.
+agregarTarea.addEventListener("click", function() {
+
+    const texto = nuevaTarea.value.trim();
+
+    if (texto === "") {
+        alert("Escribe una tarea antes de agregarla.");
+        return;
+    }
+
+    const tarea = document.createElement("li");
+
+    tarea.textContent = texto;
+
+    tarea.classList.add("list-group-item");
+
+    listaTareas.appendChild(tarea);
+
+    nuevaTarea.value = "";
+});
+
+
+// Eliminar la última tarea.
+eliminarTarea.addEventListener("click", function() {
+
+    const ultimaTarea = listaTareas.lastElementChild;
+
+    if (ultimaTarea) {
+        listaTareas.removeChild(ultimaTarea);
+    } else {
+        alert("No hay tareas para eliminar.");
+    }
+});
+
+
+// Actualizamos el carrito al cargar la página.
+actualizarCarrito();
+    
+
+
+       
